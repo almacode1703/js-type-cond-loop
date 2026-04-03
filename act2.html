@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops</title>
+
+    <style>
+         
+        .demo-style {
+            color: brown;
+            margin:10px;
+            font-size: 20px;
+            padding: 2% 4%;
+            max-width: fit-content;
+            transition: all;
+            background-color: lightpink;
+            border-radius: 4px;
+            border: 3px solid white;
+            box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.75);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+     <h1>Example of Loops</h1>
+     <p id="demo"></p>
+
+     <form action="">
+        <input type="text" id="num1">
+        <button type="button" onclick="generateNumbers()">Generate</button>
+     </form>
+
+    <script>
+       let text = "";
+       function generateNumbers() {
+         let value = document.getElementById("num1").value;
+         let text = "";
+         for (let i = 0; i < value; i++) {
+           setTimeout(() => {
+             text += "The number is " + i + "<br>";
+             document.getElementById("demo").innerHTML = text;
+             document.getElementById("demo").classList.add("demo-style");
+           }, 1000 * i);
+         } 
+        }
+    </script>
+</body>
+</html>

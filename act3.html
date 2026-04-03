@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional Statements</title>
+    <style>
+        .phrases-style {
+            color: green;
+            font-size: 18px;
+            padding: 10px;
+            background-color: lightyellow;
+            border-radius: 4px;
+            border: 2px solid green;
+            box-shadow: 0px 0px 5px 0px rgba(0, 255, 0, 0.75);
+            font-family: Arial, sans-serif;
+        }
+
+        .phrases-next-time {
+            color: red;
+            font-size: 18px;
+            padding: 10px;
+            background-color: lightcoral;
+            border-radius: 4px;
+            border: 2px solid red;
+            box-shadow: 0px 0px 5px 0px rgba(255, 0, 0, 0.75);
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <p id="demo"></p>
+
+    <form>
+        <h3>Do Want to see a Phrase ?</h3>
+
+        <select id="isPhrase">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <button type="button" onclick="checkPhrase()">Check Phrase</button>
+    </form>
+
+    <script>
+
+        let phrases = [
+            "JavaScript is a versatile language.",
+            "It can be used for both frontend and backend development.",
+            "JavaScript is great for creating interactive web pages.",
+            "Learning JavaScript opens up many opportunities in web development."
+        ];
+
+        function checkPhrase() {
+
+            let input = document.getElementById("isPhrase").value;
+            let random_idx = Math.floor(Math.random() * phrases.length);
+            let demo = document.getElementById("demo");
+
+            // remove old styles first
+            demo.classList.remove("phrases-style", "phrases-next-time");
+
+            if (input.toLowerCase() === "yes") {
+                demo.innerHTML = phrases[random_idx];
+                demo.classList.add("phrases-style");
+
+            } else if (input.toLowerCase() === "no") {
+                demo.innerHTML = "Maybe next time!";
+                demo.classList.add("phrases-next-time");
+
+            } else {
+                demo.innerHTML = "Please select 'Yes' or 'No'.";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
